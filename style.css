@@ -1,0 +1,116 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at top, #0f2027, #000);
+  color: #fff;
+  overflow: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  width: 600px;
+  height: 600px;
+  background: linear-gradient(45deg, #00f5ff, #00ff85);
+  filter: blur(200px);
+  opacity: 0.25;
+  animation: float 12s infinite alternate ease-in-out;
+}
+
+@keyframes float {
+  from { transform: translate(-120px, -80px); }
+  to { transform: translate(120px, 80px); }
+}
+
+.calc {
+  position: relative;
+  width: min(90%, 360px);
+  padding: 2.5rem 2rem;
+  border-radius: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.7), inset 0 0 0 1px rgba(255,255,255,0.1);
+  text-align: center;
+}
+
+.calc h1 {
+  font-size: 1.6rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #00f5ff;
+  text-shadow: 0 0 6px #00f5ff, 0 0 12px #00ff85;
+}
+
+.calc input, .calc select {
+  width: calc(100% - 32px);
+  padding: 12px 16px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: rgba(0,0,0,0.5);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.calc input:focus, .calc select:focus {
+  border-color: #00f5ff;
+  box-shadow: 0 0 12px rgba(0,245,255,0.5);
+}
+
+.calc button {
+  padding: 12px 22px;
+  margin: 0.5rem;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 1px;
+  transition: all 0.25s ease;
+}
+
+#calculate {
+  background: linear-gradient(135deg, #00f5ff, #00ff85);
+  color: #002b2b;
+  box-shadow: 0 8px 20px rgba(0,255,200,0.35);
+}
+
+#calculate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(0,255,200,0.55);
+}
+
+#clear {
+  background: linear-gradient(135deg, #ff0080, #7928ca);
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(255,0,128,0.35);
+}
+
+#clear:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px rgba(255,0,128,0.55);
+}
+
+#results {
+  font-size: 1.2rem;
+  margin-top: 1rem;
+  font-weight: 600;
+  color: #00ff85;
+  text-shadow: 0 0 6px #00ff85;
+}
+
+@media(max-width:480px){
+  .calc h1 { font-size: 1.4rem; }
+  #results { font-size: 1rem; }
+}
